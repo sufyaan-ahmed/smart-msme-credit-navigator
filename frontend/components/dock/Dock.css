@@ -1,0 +1,104 @@
+.dock-outer {
+  margin: 0 0.5rem;
+  display: flex;
+  max-width: 100%;
+  align-items: center;
+}
+
+.dock-panel {
+  position: absolute;
+  bottom: 0.5rem;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: flex-end;
+  width: fit-content;
+  gap: 0.75rem;
+  border-radius: 1.25rem;
+  background-color: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  padding: 0 0.75rem 0.75rem;
+  box-shadow:
+    0 4px 6px -1px rgba(0, 0, 0, 0.05),
+    0 10px 15px -3px rgba(0, 0, 0, 0.05);
+}
+
+@media (min-width: 768px) {
+  .dock-panel {
+    gap: 1rem;
+    padding: 0 1rem 0.875rem;
+    border-radius: 1.5rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .dock-panel {
+    gap: 1.25rem;
+    padding: 0 1.25rem 1rem;
+    border-radius: 1.75rem;
+  }
+}
+
+.dock-item {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+  background-color: #F7F8FA;
+  border: 1px solid #E2E8F0;
+  box-shadow:
+    0 1px 3px 0 rgba(0, 0, 0, 0.05),
+    0 1px 2px -1px rgba(0, 0, 0, 0.05);
+  cursor: pointer;
+  outline: none;
+  transition: background-color 0.2s, border-color 0.2s;
+}
+
+.dock-item:hover {
+  background-color: #F1F5F9;
+  border-color: #CBD5E1;
+}
+
+.dock-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #64748B;
+  transition: color 0.2s;
+}
+
+.dock-item:hover .dock-icon {
+  color: #0A1628;
+}
+
+.dock-label {
+  position: absolute;
+  top: -2rem;
+  left: 50%;
+  width: fit-content;
+  white-space: pre;
+  border-radius: 0.5rem;
+  border: 1px solid #E2E8F0;
+  background-color: #FFFFFF;
+  padding: 0.25rem 0.625rem;
+  font-size: 0.75rem;
+  color: #0A1628;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+  transform: translateX(-50%);
+}
+
+/* Active dock item */
+.dock-item.active-dock-item {
+  background-color: #1A56DB;
+  border-color: #1A56DB;
+}
+
+.dock-item.active-dock-item .dock-icon {
+  color: #FFFFFF;
+}
+
+.dock-item.active-dock-item:hover {
+  background-color: #1E40AF;
+  border-color: #1E40AF;
+}
